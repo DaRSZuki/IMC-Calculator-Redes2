@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Proyecto Redes II</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de IMC</h1>
+            <p class="subtitle">Índice de Masa Corporal - Proyecto Kubernetes</p>
+            <div id="connection-status" class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Verificando conexión...</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Formulario de cálculo -->
+            <section class="calculator-section">
+                <h2>Calcular tu IMC</h2>
+                <form id="imc-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre" 
+                            required 
+                            placeholder="Ingresa tu nombre"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="peso">Peso (kg):</label>
+                        <input 
+                            type="number" 
+                            id="peso" 
+                            name="peso" 
+                            required 
+                            placeholder="Ej: 70"
+                            step="0.1"
+                            min="1"
+                            max="500"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="altura">Altura (cm):</label>
+                        <input 
+                            type="number" 
+                            id="altura" 
+                            name="altura" 
+                            required 
+                            placeholder="Ej: 170"
+                            step="0.1"
+                            min="50"
+                            max="300"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">Calcular IMC</button>
+                </form>
+
+                <!-- Resultado del cálculo -->
+                <div id="resultado" class="resultado hidden">
+                    <h3>Tu Resultado</h3>
+                    <div class="resultado-contenido">
+                        <div class="imc-valor">
+                            <span class="label">IMC:</span>
+                            <span id="imc-numero" class="numero">0</span>
+                        </div>
+                        <div class="clasificacion">
+                            <span class="label">Clasificación:</span>
+                            <span id="clasificacion-texto" class="badge">-</span>
+                        </div>
+                    </div>
+                    <div class="imc-escala">
+                        <div class="escala-item bajo-peso">
+                            <span>Bajo peso</span>
+                            <span>&lt; 18.5</span>
+                        </div>
+                        <div class="escala-item normal">
+                            <span>Normal</span>
+                            <span>18.5 - 24.9</span>
+                        </div>
+                        <div class="escala-item sobrepeso">
+                            <span>Sobrepeso</span>
+                            <span>25 - 29.9</span>
+                        </div>
+                        <div class="escala-item obesidad">
+                            <span>Obesidad</span>
+                            <span>≥ 30</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historial -->
+            <section class="historial-section">
+                <div class="section-header">
+                    <h2>Historial de Cálculos</h2>
+                    <button id="btn-refresh" class="btn-secondary">Actualizar</button>
+                </div>
+                
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Cargando datos...</p>
+                </div>
+
+                <div id="historial-container">
+                    <table id="historial-table" class="historial-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Peso (kg)</th>
+                                <th>Altura (cm)</th>
+                                <th>IMC</th>
+                                <th>Clasificación</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historial-body">
+                            <!-- Se llenará dinámicamente -->
+                        </tbody>
+                    </table>
+                    <p id="no-data" class="no-data hidden">No hay registros disponibles</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Proyecto Final - Redes II - 2025</p>
+            <p>Calculadora de IMC con Kubernetes y Docker</p>
+        </footer>
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notification" class="notification hidden">
+        <span id="notification-message"></span>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
