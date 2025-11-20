@@ -1,0 +1,49 @@
+# ServiceMonitor para Backend
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: backend-monitor
+  labels:
+    app: backend
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: backend
+  endpoints:
+  - port: http
+    path: /api/health
+    interval: 30s
+    
+# ServiceMonitor para Frontend
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: frontend-monitor
+  labels:
+    app: frontend
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: frontend
+  endpoints:
+  - port: http
+    interval: 30s
+
+---
+# ServiceMonitor para MySQL
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: mysql-monitor
+  labels:
+    app: mysql
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: mysql
+  endpoints:
+  - port: mysql
+    interval: 30s

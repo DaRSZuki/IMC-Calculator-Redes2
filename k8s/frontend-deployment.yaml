@@ -1,11 +1,11 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend-deployment
+  name: frontend-deployment    # <-- Debe decir frontend-deployment
   labels:
-    app: frontend
+    app: frontend              # <-- Debe decir frontend
 spec:
-  replicas: 2  # Alta disponibilidad - mínimo 2 réplicas
+  replicas: 2
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -13,17 +13,17 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: frontend
+      app: frontend            # <-- Debe decir frontend
   template:
     metadata:
       labels:
-        app: frontend
+        app: frontend          # <-- Debe decir frontend
     spec:
       imagePullSecrets:
       - name: docr-secret
       containers:
       - name: frontend
-        image: registry.digitalocean.com/TU-REGISTRY/imc-frontend:v1.0
+        image: registry.digitalocean.com/redes2container/imc-frontend:v1.4
         ports:
         - containerPort: 80
           name: http

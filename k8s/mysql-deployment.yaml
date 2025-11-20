@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: registry.digitalocean.com/TU-REGISTRY/imc-mysql:v1.0
+        image: registry.digitalocean.com/redes2container/imc-mysql:v1.0
         ports:
         - containerPort: 3306
           name: mysql

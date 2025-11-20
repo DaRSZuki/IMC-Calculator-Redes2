@@ -23,7 +23,7 @@ spec:
       - name: docr-secret
       containers:
       - name: backend
-        image: registry.digitalocean.com/TU-REGISTRY/imc-backend:v1.0
+        image: registry.digitalocean.com/redes2container/imc-backend:v1.0
         ports:
         - containerPort: 3000
           name: http
